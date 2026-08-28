@@ -1,0 +1,62 @@
+# @package _global_
+# PandemicLLM 中国 COVID-19 数据配置
+# 使用方式: python run_covid_llm_sft.py data=covid19_china splits_type=base_splits data.split=by_time target=t1
+
+task_description_type: without_explain
+data_file: covid19_processed.pkl
+
+data:
+  name: Covid19China
+  alias: Covid19China
+  raw_data_file: data/${data_file}
+  split: by_time          # 使用按时间划分
+  text:
+    mode: label_name
+  task_type: ${task_description_type}
+  task_file: ${data_file}
+  task_description: ${.${task_description_type}}
+  without_explain: >-
+    You are an assistant that forecasts ${target_description} for a Chinese province based on the information below:
+  label_description: ''   # 自动从 label_info 初始化
+  label_text: name
+
+  n_labels: 5
+
+  # 样本数量限制
+  max_train_samples: 99999
+  max_val_samples:   99999
+  max_test_samples:  99999
+
+  # 静态特征列（人口统计、经济等不随时间变化的特征）
+  static_cols:
+    [ 'state_name',
+      '人口密度',
+      '年龄中位数',
+      '人类发展指数（HDI）',
+      '人均预期寿命',
+      '人均生产总值（人均 GDP）',
+      '低保人口占比',
+      '总人口（单位：万）',
+    ]
+
+  # 动态特征列（每周变化的时序特征，存储为 list）
+  dynamic_cols: [
+    'new_cases',          # EMB 占位符（代替 新增确诊人数）
+    'new_recovered',      # EMB 占位符（代替 新增治愈人数）
+    'new_deaths',         # EMB 占位符（代替 新增死亡人数）
+    'stringency',         # EMB 占位符（代替 防控严格程度指数）
+    'high_risk_ratio',    # EMB 占位符（代替 高风险地区占比）
+    '当日新增接种剂次',    # 文本展示（无EMB）
+    '每百人新增首针 7 日平滑人数',
+    '新增接种 7 日平滑剂次',
+    '至少接种一剂人数',
+    '完成全程接种人数',
+    '加强针累计接种剂次',
+    '平均气温',
+    '平均湿度',
+  ]
+
+  # 标签列
+  label_cols: [
+    't1', 't3',
+  ]

@@ -1,0 +1,34 @@
+/output
+/temp
+/sweep
+**/__pycache__
+test.ipynb
+env.yaml
+nohup.out
+/wandb
+*.prof
+/src/notebooks/*
+/bak
+/example
+/sbatch/*
+/logs/*
+/jupyter/*
+/src/jupyter/*
+
+# 训练日志（运行痕迹，不入库）
+*.log
+
+# 系统/编辑器杂物
+._*
+.ipynb_checkpoints/
+.claude/
+
+# 本地 GitHub 提交配置（含个人信息，不入库）
+github_info.txt
+
+# 旧版/历史数据（迁移中间产物，保留 data/covid19_processed*.pkl 与 covid19_合并.xlsx）
+/data/Anonymized.pkl
+/data/processed_v5_4.pkl
+/data/data_v6_after_2021-06-01.pkl
+/data/data_v6_after_2021-12-01.pkl
+/data/src/
